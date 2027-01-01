@@ -259,15 +259,36 @@ function attachImageExtFallback(img){
 }
 document.querySelectorAll(".stage-ss-preview img, .shots img, .stack img, .about-photo").forEach(attachImageExtFallback);
 
-// Auto pop-up project screenshot when hovering over a 3D diagram for 0.95 seconds
+// Auto pop-up live website preview (or screenshot fallback) after 0.95s hover dwell
 document.querySelectorAll(".project-3d-stage").forEach(stage=>{
-  if(!stage.querySelector(".stage-ss-preview")) return;
+  const preview=stage.querySelector(".stage-ss-preview");
+  if(!preview) return;
+  const liveUrl=stage.dataset.live;
   let hoverTimer=null;
+  const mountLivePreview=()=>{
+    if(!liveUrl||preview.querySelector(".stage-live-frame")) return;
+    const frame=document.createElement("iframe");
+    frame.className="stage-live-frame";
+    frame.src=liveUrl;
+    frame.loading="lazy";
+    frame.title="Live website preview";
+    frame.setAttribute("sandbox","allow-scripts allow-same-origin allow-forms allow-popups");
+    preview.appendChild(frame);
+    const openLink=document.createElement("a");
+    openLink.className="stage-live-open";
+    openLink.href=liveUrl;
+    openLink.target="_blank";
+    openLink.rel="noopener";
+    openLink.textContent="Open live site ↗";
+    openLink.addEventListener("pointerdown",e=>e.stopPropagation());
+    preview.appendChild(openLink);
+  };
   const startDwell=()=>{
     clearTimeout(hoverTimer);
     stage.classList.add("is-dwelling");
     hoverTimer=setTimeout(()=>{
       stage.classList.remove("is-dwelling");
+      mountLivePreview();
       stage.classList.add("show-ss");
     },950);
   };
