@@ -195,6 +195,28 @@ window.addEventListener("pointermove",e=>{
   }
 },{passive:true});
 
+// Smooth Typing Effect in Hero Tagline
+const typingRole=document.querySelector("#typingRole");
+if(typingRole&&!reduceMotion){
+  const roles=["Web Developer","Data Science Student","Creative Builder","3D & UI Enthusiast"];
+  let rIdx=0,cIdx=roles[0].length,deleting=true;
+  const runTyping=()=>{
+    const word=roles[rIdx];
+    if(deleting){
+      cIdx--;
+      typingRole.textContent=word.slice(0,cIdx);
+      if(cIdx<=0){deleting=false;rIdx=(rIdx+1)%roles.length;setTimeout(runTyping,320);return;}
+      setTimeout(runTyping,42);
+    }else{
+      cIdx++;
+      typingRole.textContent=word.slice(0,cIdx);
+      if(cIdx>=word.length){deleting=true;setTimeout(runTyping,1900);return;}
+      setTimeout(runTyping,78);
+    }
+  };
+  setTimeout(runTyping,1800);
+}
+
 // Live Dual Clock in Hero (Nepali Time first, then Indian Time)
 const liveClock=document.querySelector("#liveClock");
 function updateClock(){
@@ -486,6 +508,34 @@ const formSubmitBtn=document.querySelector("#formSubmitBtn");
 const RECIPIENT_EMAIL="bivekshrestha437@gmail.com";
 
 if(contactForm){
+  const DRAFT_KEY="bs-contact-draft-v1";
+  const saveDraft=()=>{
+    try{
+      const fd=new FormData(contactForm);
+      localStorage.setItem(DRAFT_KEY,JSON.stringify({
+        name:String(fd.get("name")||""),
+        email:String(fd.get("email")||""),
+        topic:String(fd.get("topic")||"Internship Opportunity"),
+        message:String(fd.get("message")||"")
+      }));
+    }catch{}
+  };
+  const restoreDraft=()=>{
+    try{
+      const raw=localStorage.getItem(DRAFT_KEY);
+      if(!raw) return;
+      const d=JSON.parse(raw);
+      if(d.name) contactForm.elements.name.value=d.name;
+      if(d.email) contactForm.elements.email.value=d.email;
+      if(d.topic) contactForm.elements.topic.value=d.topic;
+      if(d.message) contactForm.elements.message.value=d.message;
+    }catch{}
+  };
+  const clearDraft=()=>{try{localStorage.removeItem(DRAFT_KEY);}catch{}};
+  restoreDraft();
+  contactForm.addEventListener("input",saveDraft);
+  contactForm.addEventListener("change",saveDraft);
+
   const setStatus=(msg,state)=>{
     formStatus.textContent=msg;
     formStatus.className=`form-status${state?` is-${state}`:""}`;
@@ -565,6 +615,7 @@ if(contactForm){
 
       if(res.ok&&result.success===true){
         setStatus("Message sent successfully! Thanks for reaching out—Bivek will reply soon.","success");
+        clearDraft();
         contactForm.reset();
       }else{
         setStatus(result.message||"Error sending message. Please try again or use Gmail/mail app below.","error");

@@ -91,8 +91,11 @@ body.dark-theme .hero-glow{background:radial-gradient(circle,#1e293b 0,transpare
 .hero h1,.section h2{font:800 clamp(46px,6.8vw,86px)/.95 Manrope,"Segoe UI",system-ui,-apple-system,sans-serif;letter-spacing:-4px;margin:0}
 .hero-name{text-transform:uppercase;color:var(--text)}
 .hero-name-accent{color:var(--muted)}
-.hero-tagline{font:500 clamp(19px,2.2vw,26px)/1.35 Manrope,sans-serif;letter-spacing:-.8px;color:var(--text);margin:18px 0 0}
+.hero-tagline{font:500 clamp(19px,2.2vw,26px)/1.35 Manrope,sans-serif;letter-spacing:-.8px;color:var(--text);margin:16px 0 0}
 .hero-tagline .serif{letter-spacing:-1px}
+.typing-text{color:var(--text);font-weight:700}
+.typing-cursor{display:inline-block;margin-left:2px;color:var(--muted);font-weight:400;animation:cursorBlink .85s step-end infinite}
+@keyframes cursorBlink{0%,100%{opacity:1}50%{opacity:0}}
 .serif{font-family:Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-3px}
 .hero-description{max-width:480px;line-height:1.75;color:var(--muted);font-size:14px;margin:16px 0 24px}
 .hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -484,9 +487,9 @@ body.dark-theme .hero-glow{background:radial-gradient(circle,#1e293b 0,transpare
 .project-3d-stage.is-dragging{cursor:grabbing}
 .project-3d-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .stage-badge{position:absolute;top:12px;left:12px;z-index:2;padding:5px 10px;border-radius:999px;font:700 8.5px/1 Manrope,sans-serif;letter-spacing:1.2px;color:#1b1e24;background:rgba(255,255,255,.78);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.65);pointer-events:none}
-.stage-hint{position:absolute;bottom:10px;right:10px;z-index:2;padding:4px 8px;border-radius:999px;font-size:0;letter-spacing:0;text-transform:uppercase;color:#fff;background:rgba(15,18,24,.56);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);pointer-events:none;opacity:.85;transition:opacity .22s,transform .22s}
-.stage-hint::before{content:"Hover pointer 1s";font:700 7.5px/1 Manrope,sans-serif;letter-spacing:.7px}
-@media(hover:none),(pointer:coarse){.stage-hint::before{content:"Hold fingertip 1s";font-size:7px;letter-spacing:.5px}}
+.stage-hint{position:absolute;bottom:10px;right:10px;z-index:2;padding:4px 9px;border-radius:999px;font-size:0;letter-spacing:0;text-transform:uppercase;color:#fff;background:rgba(15,18,24,.56);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);pointer-events:none;opacity:.88;transition:opacity .22s,transform .22s}
+.stage-hint::before{content:"Hold mouse pointer for 1sec";font:700 7.2px/1 Manrope,sans-serif;letter-spacing:.55px}
+@media(hover:none),(pointer:coarse){.stage-hint::before{content:"Hold fingertip for 1sec";font-size:7px;letter-spacing:.45px}}
 .project-3d-stage:hover .stage-hint{opacity:1;transform:translateY(-1px)}
 
 /* Screenshot pop-up after 0.95s cursor dwell (compact centered preview) */
