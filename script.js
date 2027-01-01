@@ -452,6 +452,17 @@ document.querySelector("#openResumeModalHero")?.addEventListener("click",showCvM
 document.querySelector("#downloadCvBtn")?.addEventListener("click",()=>window.print());
 document.querySelector("#printCvBtn")?.addEventListener("click",()=>window.print());
 
+// Mobile CV "See more" dropdown toggle
+const cvExpandBtn=document.querySelector("#cvExpandBtn");
+const cvCollapsible=document.querySelector("#cvCollapsible");
+if(cvExpandBtn&&cvCollapsible){
+  cvExpandBtn.addEventListener("click",()=>{
+    const open=cvCollapsible.classList.toggle("is-open");
+    cvExpandBtn.setAttribute("aria-expanded",String(open));
+    cvExpandBtn.innerHTML=open?`Show less <span>▴</span>`:`See more <span>▾</span>`;
+  });
+}
+
 // Copy email button
 const copyEmailBtn=document.querySelector("#copyEmailBtn");
 if(copyEmailBtn){
