@@ -296,10 +296,27 @@ document.querySelectorAll(".project-3d-stage").forEach(stage=>{
     clearTimeout(hoverTimer);
     stage.classList.remove("is-dwelling","show-ss");
   };
-  stage.addEventListener("pointerenter",startDwell);
-  stage.addEventListener("pointerleave",cancelDwell);
-  stage.addEventListener("pointerdown",()=>{
-    if(!stage.classList.contains("show-ss")) cancelDwell();
+  stage.addEventListener("pointerenter",e=>{if(e.pointerType!=="touch")startDwell();});
+  stage.addEventListener("pointerleave",e=>{if(e.pointerType!=="touch")cancelDwell();});
+  stage.addEventListener("pointerdown",e=>{
+    if(e.pointerType==="touch"){
+      startDwell();
+    }else if(!stage.classList.contains("show-ss")){
+      cancelDwell();
+    }
+  });
+  stage.addEventListener("pointerup",e=>{
+    if(e.pointerType==="touch"&&!stage.classList.contains("show-ss")){
+      cancelDwell();
+    }
+  });
+  stage.addEventListener("pointercancel",e=>{
+    if(e.pointerType==="touch") cancelDwell();
+  });
+  document.addEventListener("pointerdown",e=>{
+    if(stage.classList.contains("show-ss")&&!stage.contains(e.target)){
+      cancelDwell();
+    }
   });
 });
 
