@@ -985,7 +985,7 @@ function tick() {
   requestAnimationFrame(tick);
   if (document.hidden || !sharedRenderer) return;
   const t = clock.getElapsedTime();
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
   activeStages.forEach((s) => {
     if (!s.visible || !s.el.isConnected) return;

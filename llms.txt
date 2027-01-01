@@ -1,0 +1,20 @@
+# Bivek Shrestha
+
+> Portfolio of Bivek Shrestha — BCA (Hons.) Data Science undergraduate at Chandigarh University, web developer, and data analyst based in Punjab, India and Kathmandu, Nepal.
+
+## Core Pages & Sections
+- [Home](https://bivekstha.com.np/#home): Introduction, live NPT/IST clock, and photo stack.
+- [About](https://bivekstha.com.np/#about): Background, strengths, and highlights.
+- [Specializations](https://bivekstha.com.np/#specializations): Web engineering, Python Data Science, Excel, C, C++, SQL, and UI craft.
+- [Projects](https://bivekstha.com.np/#work): Interactive Three.js project showcase including BagsByMeer, Birthday Website, Personal Portfolio, Employee Information Maintenance System, Two Floods One Nation, and Cash Sewa.
+- [Gallery](https://bivekstha.com.np/#gallery): Photos and project visuals.
+- [Courses & Education](https://bivekstha.com.np/#courses): Chandigarh University (BCA Hons. Data Science), Modern Indian School (Chobhar, Nepal), LinkedIn Learning, Coursera, and Infosys Springboard.
+- [Activities & Interests](https://bivekstha.com.np/#interests): Football, Basketball, Folk Dance & Music Festivals, and Social Internship at Cerebral Palsy and Neurological Disorder Welfare Society (June 23 – July 3, 2026).
+- [Curriculum Vitae](https://bivekstha.com.np/#resume): Formal printable/downloadable A4 CV.
+- [Contact](https://bivekstha.com.np/#contact): Direct email form via Web3Forms (`bivekshrestha437@gmail.com`).
+
+## Links
+- GitHub: https://github.com/bivekstha
+- LinkedIn: https://www.linkedin.com/in/bivek-shrestha-741655359/
+- Instagram: https://www.instagram.com/noteven_bvek/
+- Website: https://bivekstha.com.np
