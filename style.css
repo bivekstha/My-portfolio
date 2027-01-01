@@ -422,8 +422,8 @@ body.dark-theme .hero-glow{background:radial-gradient(circle,#1e293b 0,transpare
   .skill-orb{height:240px;width:240px}
   .gallery-grid{grid-template-columns:1fr}
   .gallery-wide{grid-column:auto}
-  .shots{columns:3;column-gap:8px}
-  .shots img{margin-bottom:8px;border-radius:8px}
+  .shots{grid-template-columns:repeat(3,1fr);gap:8px}
+  .shots img{border-radius:9px;margin-bottom:0}
   .cv-sheet{padding:20px 16px;border-radius:14px}
   .cv-doc-header{gap:12px}
   .cv-photo{width:64px;height:78px}
@@ -523,7 +523,7 @@ body.dark-theme .stage-badge{color:#f2f4f8;background:rgba(16,20,28,.62);border-
 .modal-actions .button{padding:12px 18px;gap:8px;font-size:11.5px}
 
 #modalBody>img{width:100%;aspect-ratio:16/10;object-fit:contain;border-radius:12px}
-.shots{columns:3 220px}.shots img{width:100%;border-radius:14px;margin-bottom:14px;cursor:zoom-in}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.shots img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center;border-radius:14px;display:block;cursor:zoom-in;border:1px solid var(--border);transition:transform .25s ease,box-shadow .25s ease}.shots img:hover{transform:translateY(-2px);box-shadow:0 12px 26px -14px rgba(0,0,0,.3)}
 #modalBody .big{aspect-ratio:auto;max-height:65vh}
 .about-photo{height:auto}
 
