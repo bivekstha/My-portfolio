@@ -28,8 +28,8 @@ a{color:inherit;text-decoration:none}
 .progress{position:fixed;z-index:100;top:0;left:0;height:2px;width:0;background:var(--text)}
 .cursor-glow{position:fixed;width:360px;height:360px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(120,145,180,.08) 0%,transparent 70%);transform:translate(-50%,-50%);z-index:0;transition:opacity .3s}
 
-/* NAV — Floating glass capsule */
-.nav-wrap{position:sticky;z-index:50;top:14px;width:100%;padding:0 16px;pointer-events:none}
+/* NAV — Floating glass capsule with clean top fade mask */
+.nav-wrap{position:sticky;z-index:50;top:0;width:100%;padding:12px 16px 6px;background:linear-gradient(to bottom,var(--bg) 68%,transparent);pointer-events:none}
 .nav{pointer-events:auto;width:min(1160px,100%);min-height:62px;padding:8px 10px 8px 20px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;border-radius:999px;background:color-mix(in srgb,var(--surface) 78%,transparent);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid var(--border);box-shadow:0 10px 30px -12px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.45);transition:background .3s,box-shadow .3s,border-color .3s,transform .3s}
 body.dark-theme .nav{background:color-mix(in srgb,var(--surface) 80%,transparent);box-shadow:0 14px 36px -14px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06)}
 .nav-wrap.scrolled .nav{box-shadow:0 16px 42px -14px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.55);border-color:color-mix(in srgb,var(--text) 14%,transparent)}
@@ -393,7 +393,7 @@ body.dark-theme .hero-glow{background:radial-gradient(circle,#1e293b 0,transpare
 .cv-expand-btn{display:none;width:100%;margin-top:14px;padding:11px 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:600 12px Manrope,sans-serif;cursor:pointer;align-items:center;justify-content:center;gap:8px;transition:background .2s}
 .cv-expand-btn:hover{background:var(--surface-alt)}
 @media(max-width:800px){
-  .nav-wrap{top:10px;padding:0 12px}
+  .nav-wrap{top:0;padding:10px 12px 4px}
   .nav{min-height:56px;padding:6px 8px 6px 16px}
   .container{width:calc(100% - 28px)}
   .section{padding:54px 0}
@@ -508,6 +508,8 @@ body.dark-theme .hero-glow{background:radial-gradient(circle,#1e293b 0,transpare
 .stage-live-frame{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px;background:#fff;z-index:2}
 .stage-live-open{position:absolute;top:10px;right:10px;z-index:4;padding:5px 10px;border-radius:999px;font:700 9.5px/1 Manrope,sans-serif;background:#11141a;color:#fff;border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.35);text-decoration:none;transition:transform .2s,background .2s}
 .stage-live-open:hover{background:#000;transform:translateY(-1px)}
+.stage-mute-btn{position:absolute;top:10px;left:10px;z-index:4;padding:5px 10px;border-radius:999px;font:700 9.5px/1 Manrope,sans-serif;background:#11141a;color:#fff;border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer;transition:transform .2s,background .2s}
+.stage-mute-btn:hover{background:#000;transform:translateY(-1px)}
 .project-3d-stage.is-dwelling::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;z-index:4;background:rgba(255,255,255,.88);transform-origin:left center;animation:dwellFill 0.95s linear forwards;pointer-events:none}
 @keyframes dwellFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .project-3d-stage[data-scene="portfolio"] .stage-badge,

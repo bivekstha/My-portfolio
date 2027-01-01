@@ -304,6 +304,26 @@ document.querySelectorAll(".project-3d-stage").forEach(stage=>{
     openLink.textContent="Open live site ↗";
     openLink.addEventListener("pointerdown",e=>e.stopPropagation());
     preview.appendChild(openLink);
+    if(stage.dataset.audio==="true"){
+      let muted=true;
+      const muteBtn=document.createElement("button");
+      muteBtn.type="button";
+      muteBtn.className="stage-mute-btn";
+      muteBtn.setAttribute("aria-label","Toggle sound");
+      const syncMute=()=>{
+        muteBtn.textContent=muted?"🔇 Unmute":"🔊 Mute";
+        frame.allow=muted?"":"autoplay";
+      };
+      syncMute();
+      muteBtn.addEventListener("pointerdown",e=>e.stopPropagation());
+      muteBtn.addEventListener("click",e=>{
+        e.stopPropagation();
+        muted=!muted;
+        syncMute();
+        frame.src=muted?`${liveUrl}?muted=1`:liveUrl;
+      });
+      preview.appendChild(muteBtn);
+    }
   };
   const startDwell=()=>{
     clearTimeout(hoverTimer);
